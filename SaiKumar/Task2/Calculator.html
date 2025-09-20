@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .calculator {
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #444;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        .calculator-screen {
+            width: 100%;
+            height: 60px;
+            background-color: #222;
+            color: #fff;
+            text-align: right;
+            padding: 10px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .btn {
+            padding: 20px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn.number {
+            background-color: #666;
+            color: #fff;
+        }
+        .btn.operator {
+            background-color: #ff9500;
+            color: #fff;
+        }
+        .btn.clear {
+            background-color: #d3d3d3;
+            color: #333;
+        }
+        .btn.equals {
+            background-color: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="calculator-screen" id="display">0</div>
+        <div class="calculator-buttons">
+            <button class="btn clear" id="clear">AC</button>
+            <button class="btn operator" data-operator="÷">÷</button>
+            <button class="btn operator" data-operator="×">×</button>
+            <button class="btn operator" data-operator="−">−</button>
+            <button class="btn number" data-number="7">7</button>
+            <button class="btn number" data-number="8">8</button>
+            <button class="btn number" data-number="9">9</button>
+            <button class="btn operator" data-operator="+">+</button>
+            <button class="btn number" data-number="4">4</button>
+            <button class="btn number" data-number="5">5</button>
+            <button class="btn number" data-number="6">6</button>
+            <button class="btn equals" id="equals">=</button>
+            <button class="btn number" data-number="1">1</button>
+            <button class="btn number" data-number="2">2</button>
+            <button class="btn number" data-number="3">3</button>
+            <button class="btn number" data-number="0">0</button>
+            <button class="btn number" data-number=".">.</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const display = document.getElementById('display');
+            const buttons = document.querySelector('.calculator-buttons');
+            
+            let currentInput = '';
+            let firstOperand = null;
+            let operator = null;
+            let waitingForSecondOperand = false;
+
+            const updateDisplay = () => {
+                display.textContent = currentInput || '0';
+            };
+
+            const handleNumber = (number) => {
+                if (waitingForSecondOperand) {
+                    currentInput = number;
+                    waitingForSecondOperand = false;
+                } else {
+                    currentInput = currentInput === '0' ? number : currentInput + number;
+                }
+                updateDisplay();
+            };
+
+            const handleDecimal = () => {
+                if (!currentInput.includes('.')) {
+                    currentInput += '.';
+                    updateDisplay();
+                }
+            };
+
+            const handleOperator = (nextOperator) => {
+                const inputValue = parseFloat(currentInput);
+                
+                if (operator && waitingForSecondOperand) {
+                    operator = nextOperator;
+                    return;
+                }
+
+                if (firstOperand === null) {
+                    firstOperand = inputValue;
+                } else if (operator) {
+                    const result = calculate(firstOperand, inputValue, operator);
+                    currentInput = `${parseFloat(result.toFixed(7))}`; // Limit to 7 decimal places to avoid floating point issues
+                    firstOperand = result;
+                }
+
+                waitingForSecondOperand = true;
+                operator = nextOperator;
+                updateDisplay();
+            };
+
+            const calculate = (first, second, op) => {
+                if (op === '+') return first + second;
+                if (op === '−') return first - second;
+                if (op === '×') return first * second;
+                if (op === '÷') return first / second;
+                return second;
+            };
+
+            const handleEquals = () => {
+                if (firstOperand === null || operator === null) return;
+                
+                const inputValue = parseFloat(currentInput);
+                const result = calculate(firstOperand, inputValue, operator);
+                currentInput = `${parseFloat(result.toFixed(7))}`;
+                
+                firstOperand = null;
+                operator = null;
+                waitingForSecondOperand = false;
+                updateDisplay();
+            };
+
+            const clearAll = () => {
+                currentInput = '';
+                firstOperand = null;
+                operator = null;
+                waitingForSecondOperand = false;
+                updateDisplay();
+            };
+            
+            // Event Listeners for buttons
+            buttons.addEventListener('click', (event) => {
+                const target = event.target;
+                if (!target.matches('button')) return;
+
+                if (target.classList.contains('number')) {
+                    handleNumber(target.dataset.number);
+                } else if (target.classList.contains('operator')) {
+                    handleOperator(target.dataset.operator);
+                } else if (target.id === 'clear') {
+                    clearAll();
+                } else if (target.id === 'equals') {
+                    handleEquals();
+                }
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', (event) => {
+                const key = event.key;
+                if (key >= '0' && key <= '9') {
+                    handleNumber(key);
+                } else if (key === '.') {
+                    handleDecimal();
+                } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                    handleOperator(key === '*' ? '×' : key === '/' ? '÷' : key);
+                } else if (key === 'Enter' || key === '=') {
+                    handleEquals();
+                } else if (key === 'Escape' || key === 'Backspace') {
+                    clearAll();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

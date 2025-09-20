@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avengers Image Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #222;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            border: 5px solid white;
+            border-radius: 8px;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: -30px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2em;
+            cursor: pointer;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+            user-select: none;
+        }
+
+        .lightbox-nav:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        #prev-btn {
+            left: 20px;
+        }
+
+        #next-btn {
+            right: 20px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5em;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: #ddd;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Avengers Image Gallery</h1>
+    </header>
+
+    <div class="gallery">
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/719h9u+XGkL._AC_SL1500_.jpg" data-caption="Captain America">
+            <img src="Avengers.jpg" alt="Captain America">
+            <div class="gallery-caption">Avengers</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/81UeN8M-FjL._AC_SL1500_.jpg" data-caption="Iron Man">
+            <img src="ironman.jpg" alt="Iron Man">
+            <div class="gallery-caption">Iron Man</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/81R94n-t+CL._AC_SL1500_.jpg" data-caption="Thor">
+            <img src="https://wallpapercave.com/wp/wp12560903.jpg" alt="Thor">
+            <div class="gallery-caption">Thor</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/71e9iM9wGSL._AC_SL1500_.jpg" data-caption="Hulk">
+            <img src="https://wallpapercave.com/uwp/uwp4259100.jpeg" alt="Hulk">
+            <div class="gallery-caption">Hulk</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/71eXwQeXN9L._AC_SL1500_.jpg" data-caption="Black Widow">
+            <img src="https://wallpapercave.com/uwp/uwp3844654.jpeg" alt="Black Widow">
+            <div class="gallery-caption">Black Widow</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/811x0P8+DGL._AC_SL1500_.jpg" data-caption="Hawkeye">
+            <img src="https://static0.colliderimages.com/wordpress/wp-content/uploads/2021/11/hawkeye-movies-in-order.jpg" alt="Hawkeye">
+            <div class="gallery-caption">Hawkeye</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/81uE5p2K4CL._AC_SL1500_.jpg" data-caption="Wanda Maximoff">
+            <img src="https://www.superherotoystore.com/cdn/shop/articles/desktop-wallpaper-wanda-maximoff-scarlett-witch-2022_850x.jpg?v=1696622664" alt="Wanda Maximoff">
+            <div class="gallery-caption">Wanda Maximoff</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/71zD-V5P9AL._AC_SL1500_.jpg" data-caption="Vision">
+            <img src="https://static0.srcdn.com/wordpress/wp-content/uploads/Vision-Concept-Art.jpg" alt="Vision">
+            <div class="gallery-caption">Vision</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/81+m10rQnVL._AC_SL1500_.jpg" data-caption="Spider-Man">
+            <img src="spiderman.jpg" alt="Spider-Man">
+            <div class="gallery-caption">Spider-Man</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/71z14m1-4uL._AC_SL1500_.jpg" data-caption="Doctor Strange">
+            <img src="https://venkatarangan.com/wp-content/uploads/2016/11/Doctor-Strange-Featured.jpg" alt="Doctor Strange">
+            <div class="gallery-caption">Doctor Strange</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/8165FwK2-GL._AC_SL1500_.jpg" data-caption="Black Panther">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5L2n841E6PCgmE5S4pIrEhvx4ttXVBxoOTg&s" alt="Black Panther">
+            <div class="gallery-caption">Black Panther</div>
+        </div>
+        <div class="gallery-item" data-src="https://m.media-amazon.com/images/I/81z9R1L1XzL._AC_SL1500_.jpg" data-caption="Captain Marvel">
+            <img src="https://cdn.theplaylist.net/wp-content/uploads/2020/12/14182840/brie-larson-captain-marvel.jpg" alt="Captain Marvel">
+            <div class="gallery-caption">Captain Marvel</div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="">
+            <span class="lightbox-caption" id="lightbox-caption"></span>
+        </div>
+        <span class="lightbox-nav" id="prev-btn">&#10094;</span>
+        <span class="lightbox-nav" id="next-btn">&#10095;</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const closeBtn = document.querySelector('.lightbox-close');
+
+            let currentIndex = 0;
+
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    currentIndex = index;
+                    openLightbox(item);
+                });
+            });
+
+            const openLightbox = (item) => {
+                lightbox.classList.add('active');
+                lightboxImage.src = item.dataset.src;
+                lightboxCaption.textContent = item.dataset.caption;
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+            };
+
+            const navigate = (direction) => {
+                const totalItems = galleryItems.length;
+                currentIndex = (currentIndex + direction + totalItems) % totalItems;
+                const newItem = galleryItems[currentIndex];
+                openLightbox(newItem);
+            };
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigate(-1);
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigate(1);
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'ArrowLeft') {
+                        navigate(-1);
+                    } else if (e.key === 'ArrowRight') {
+                        navigate(1);
+                    } else if (e.key === 'Escape') {
+                        closeLightbox();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODDUPALLY SAI KUMAR - Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #00bcd4; /* A vibrant blue-green */
+            --secondary-color: #3f51b5; /* A deep indigo */
+            --dark-bg: #121212;
+            --light-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --accent-bg: #2b2b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* --- Header and Navigation --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 120px 0 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            color: #b0b0b0;
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* --- Grid for Skills and Projects --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5em;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 0.5rem 0;
+        }
+
+        /* --- Contact Section --- */
+        .contact-info {
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-info a:hover {
+            color: var(--light-text);
+        }
+
+        /* --- Media Queries for smaller screens --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9em;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="about" class="hero">
+            <h1>BODDUPALLY SAI KUMAR</h1>
+            <p>To acquire a position in a company that will allow me to utilize my skills to work with clients and office staff to resolve problems that are fair to both the clients as well as the company.</p>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Skills & Certifications 🛠️</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li><p><strong>Programming Languages:</strong> Python, Java (basics), SQL.</p></li>
+                        <li><p><strong>Web Development:</strong> HTML, CSS, Javascript.</p></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Certifications</h3>
+                    <ul>
+                        <li><p>Course Completion Certification of Introduction To Java From Data Flair.</p></li>
+                        <li><p>Data Analysis and Visualization With PowerBi From Microsoft.</p></li>
+                        <li><p>Certificate of Accomplishment PYTHON From HackerRank.</p></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Education & Experience</h3>
+                    <ul>
+                        <li><p><strong>B.Tech:</strong> Computer Science & Design from St.peters Engineering College (7.55 CGPA).</p></li>
+                        <li><p><strong>Intermediate:</strong> Sri Chaitanya Jr. College, Hyderabad (89%).</p></li>
+                        <li><p><strong>Internship:</strong> Technical Consulting virtual – SAP Forge (Online) - July 2023.</p></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Projects 🚀</h2>
+            <div class="card-grid">
+                <div class="card project-item">
+                    <h3>Air Canvas</h3>
+                    <p>A real-time drawing application that creates with gestures using Python, MediaPipe, and OpenCV.</p>
+                </div>
+                <div class="card project-item">
+                    <h3>Restaurant Webpage</h3>
+                    <p>A web page showing the interface of a restaurant with a menu card, built with HTML, CSS, and JavaScript.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact Me 📧</h2>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 9177891674</p>
+                <p><strong>Email:</strong> <a href="mailto:b.saikumar9177@gmail.com">b.saikumar9177@gmail.com</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.2
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
